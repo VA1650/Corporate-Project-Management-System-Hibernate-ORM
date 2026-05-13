@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+<hibernate-configuration>
+    <session-factory>
+        <!-- Database connection settings -->
+        <property name="connection.driver_class">org.sqlite.JDBC</property>
+        <property name="connection.url">jdbc:sqlite:company.db</property>
+        <property name="dialect">org.hibernate.community.dialect.SQLiteDialect</property>
+
+        <!-- Echo all executed SQL to stdout -->
+        <property name="show_sql">true</property>
+        <property name="format_sql">true</property>
+        <property name="hibernate.show_sql">true</property>
+        <property name="hibernate.format_sql">true</property>
+        <property name="hibernate.use_sql_comments">true</property>
+
+
+
+        <property name="hibernate.type.descriptor.java.time.LocalDate.default">org.hibernate.type.descriptor.java.LocalDateTypeDescriptor</property>
+        <property name="hibernate.type.descriptor.java.time.LocalDateTime.default">org.hibernate.type.descriptor.java.LocalDateTimeTypeDescriptor</property>
+
+
+        <!-- Mappings -->
+        <mapping class="org.example.model.Departments"/>
+        <mapping class="org.example.model.Employees"/>
+        <mapping class="org.example.model.Projects"/>
+        <mapping class="org.example.model.Project_tasks"/>
+        <mapping class="org.example.model.Employee_projects"/>
+    </session-factory>
+</hibernate-configuration>
